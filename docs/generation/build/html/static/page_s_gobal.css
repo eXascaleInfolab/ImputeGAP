@@ -140,54 +140,54 @@ table.algs-left tbody td:nth-child(2) p {
 /* Family colors and positions.
    Rows are counted from 1, excluding the header.
    The RST table must not contain blank separator rows. */
-
-/* LLMs: Blue (rows 1-6) */
-table.algs-left tbody tr:nth-child(-n+6) {
+/* LLMs: Blue (rows 1-5) */
+table.algs-left tbody tr:nth-child(-n+5) {
     --family-bg: #e4efff;
     --family-fg: #1d4ed8;
 }
 
-/* Deep Learning: Red (rows 7-32) */
-table.algs-left tbody tr:nth-child(n+7):nth-child(-n+32) {
+/* Deep Learning: Red (rows 6-31) */
+table.algs-left tbody tr:nth-child(n+6):nth-child(-n+31) {
     --family-bg: #fce8e8;
     --family-fg: #b91c1c;
 }
 
-/* Matrix Completion: Green (rows 33-41) */
-table.algs-left tbody tr:nth-child(n+33):nth-child(-n+41) {
+/* Matrix Completion: Green (rows 32-39) */
+table.algs-left tbody tr:nth-child(n+32):nth-child(-n+39) {
     --family-bg: #e5f5e9;
     --family-fg: #16703a;
 }
 
-/* Pattern Search: Purple (rows 42-45, including PSW-I) */
-table.algs-left tbody tr:nth-child(n+42):nth-child(-n+45) {
+/* Pattern Search: Purple (rows 40-43) */
+table.algs-left tbody tr:nth-child(n+40):nth-child(-n+43) {
     --family-bg: #f3e8ff;
     --family-fg: #7e22ce;
 }
 
-/* Machine Learning: Orange (rows 46-49) */
-table.algs-left tbody tr:nth-child(n+46):nth-child(-n+49) {
+/* Machine Learning: Orange (rows 44-46) */
+table.algs-left tbody tr:nth-child(n+44):nth-child(-n+46) {
     --family-bg: #fff1dc;
     --family-fg: #a35409;
 }
 
-/* Statistics: Teal (rows 50-55) */
-table.algs-left tbody tr:nth-child(n+50) {
+/* Statistics: Teal (rows 47-52) */
+table.algs-left tbody tr:nth-child(n+47):nth-child(-n+52) {
     --family-bg: #e5f5f5;
     --family-fg: #0e7490;
 }
 
-/* Family separators: thin slate line and extra space above each new family */
+/* Family separators */
 table.algs-left tbody tr:is(
-    :nth-child(7),
-    :nth-child(33),
-    :nth-child(42),
-    :nth-child(46),
-    :nth-child(50)
+    :nth-child(6),
+    :nth-child(32),
+    :nth-child(40),
+    :nth-child(44),
+    :nth-child(47)
 ) td {
     border-top: 2px solid #94a3b8 !important;
     padding-top: 24px !important;
 }
+
 
 /* Remove extra paragraph spacing */
 table.algs-left td p,
