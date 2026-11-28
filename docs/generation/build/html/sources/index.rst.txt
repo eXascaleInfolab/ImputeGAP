@@ -181,15 +181,15 @@ ImputeGAP implements performant, well-established or nascent algorithms, spannin
    * - SSSD [53]_ 🚧
      - Deep Learning
      - TMLR -- 2023
+   * - PoGeVon [57]_ 🚧
+     - Deep Learning
+     - KDD -- 2023
    * - MTSIT [54]_ 🚧
      - Deep Learning
      - IEEE Signal Processing Letters -- 2022
    * - SSGAN [55]_ 🚧
      - Deep Learning
      - AAAI -- 2021
-   * - PoGeVon [57]_ 🚧
-     - Deep Learning
-     - KDD -- 2023
    * - CDRec [1]_
      - Matrix Completion
      - KAIS -- 2020
@@ -229,12 +229,12 @@ ImputeGAP implements performant, well-established or nascent algorithms, spannin
    * - IIM [12]_
      - Machine Learning
      - ICDE -- 2019
-   * - MICE [14]_
-     - Machine Learning
-     - Statistical Software -- 2011
    * - MissForest [15]_
      - Machine Learning
      - BioInformatics -- 2012
+   * - MICE [14]_
+     - Machine Learning
+     - Statistical Software -- 2011
    * - KNNImpute
      - Statistics
      - _

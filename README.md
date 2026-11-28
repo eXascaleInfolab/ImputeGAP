@@ -752,7 +752,7 @@ If you use ImputeGAP in your research, please cite these papers:
 <a name="ref46"></a>
 [46] Wang Shuyu, Li Wengen, Yang Hanchen, Guan Jihong, Liu Xiwei, Zhang Yichao, Qin Rufu, Zhou Shuigeng: LLM4HRS: LLM-based spatio-temporal imputation model for highly-sparse remote sensing data. IEEE Transactions on Geoscience and Remote Sensing. IEEE 2025
 
-<a name="ref457"></a>
+<a name="ref47"></a>
 [47] Dongik Park, Hyunwoo Ryu, Suahn Bae, Keondo Park, Hyung-Sin Kim: T1: One-to-One Channel-Head Binding for Multivariate Time-Series Imputation. ICLR (2026)
 
 <a name="ref48"></a>
@@ -782,16 +782,16 @@ If you use ImputeGAP in your research, please cite these papers:
 <a name="ref56"></a>
 [56] A. Yarkin Yıldız, Emirhan Koç, Aykut Koç: Multivariate Time Series Imputation With Transformers. IEEE Signal Processing Letters 29 (2022)
 
-<a name="ref45"></a>
+<a name="ref57"></a>
 [57] Xiaoye Miao, Yangyang Wu, Jun Wang, Yunjun Gao, Xudong Mao, Jianwei Yin: Generative Semi-supervised Learning for Multivariate Time Series Imputation. AAAI (2021)
 
-<a name="ref45"></a>
+<a name="ref58"></a>
 [58] Dingsu Wang, Yuchen Yan, Ruizhong Qiu, Yada Zhu, Kaiyu Guan, Andrew Margenot, Hanghang Tong: Networked Time Series Imputation via Position-aware Graph Enhanced Variational Autoencoders. KDD (2023)
 
-<a name="ref45"></a>
+<a name="ref59"></a>
 [59] Shuai Liu, Xiucheng Li, Gao Cong, Yile Chen, Yue Jiang: Multivariate Time-Series Imputation with Disentangled Temporal Representations. ICLR (2023)
 
-<a name="ref45"></a>
+<a name="ref60"></a>
 [60] Hao Wang, Zhengnan Li, Haoxuan Li, Xu Chen, Mingming Gong, Bin Chen, Zhichao Chen: Optimal Transport for Time Series Imputation. ICLR (2025)
 
 
