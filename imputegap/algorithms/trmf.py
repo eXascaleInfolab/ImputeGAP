@@ -63,6 +63,8 @@ def trmf(incomp_data, lags=None, K=4, lambda_f=1, lambda_x=1, lambda_w=1, eta=1,
     References
     ----------
     H.-F. Yu, N. Rao, and I. S. Dhillon, "Temporal Regularized Matrix Factorization for High-dimensional Time Series Prediction," in *Advances in Neural Information Processing Systems*, vol. 29, 2016. [Online]. Available: https://proceedings.neurips.cc/paper_files/paper/2016/file/85422afb467e9456013a2a51d4dff702-Paper.pdf
+
+    https://github.com/SemenovAlex/trmf/tree/master
     """
     start_time = time.time()  # Record start time
 

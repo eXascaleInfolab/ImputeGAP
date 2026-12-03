@@ -19,7 +19,9 @@ from dataclasses import dataclass
 import numpy as np
 from scipy.linalg import solve
 
-
+# (NQU):
+# stores the parameters describing the evolution of hidden states and their relationship with observed time series.
+# It also stores the covariance matrices representing uncertainty in the dynamical system.
 @dataclass
 class DynaMMoModel:
     A: np.ndarray
@@ -29,7 +31,9 @@ class DynaMMoModel:
     mu0: np.ndarray
     Q0: np.ndarray
 
-
+# NQU
+# replaces missing observations with preliminary numerical estimates before the first Kalman filtering iteration.
+# These estimates provide a completed matrix that the dynamical model can process.
 def _interpolate(x):
     """Translate Algebra::Algorithms::interpolate(X, true, &non_observed).
 
@@ -39,9 +43,15 @@ def _interpolate(x):
     This is *not* NumPy's usual linear interpolation.
     """
     n = x.shape[1]
+
+    # (NQU): generates preliminary estimates for missing observations before the first Kalman filtering iteration.
+    # DynaMMo performs horizontal interpolation because each row represents an individual time series
     for row in x:
-        missing_indices = np.flatnonzero(~np.isfinite(row))
+        missing_indices = np.flatnonzero(~np.isfinite(row)) # (NQU): identifies the missing positions within each time series before processing consecutive missing blocks.
         k = 0
+
+        # (NQU): groups consecutive missing observations into contiguous intervals.
+        # Processing an entire missing block allows the algorithm to estimate its values using common boundary observations.
         while k < len(missing_indices):
             start = int(missing_indices[k])
             end = start
@@ -51,9 +61,7 @@ def _interpolate(x):
                 k += 1
 
             val1 = float(row[start - 1]) if start > 0 else float('nan')
-            # C++ uses `block_end < X.n_cols` (always true here), then
-            # reads X.at(i, block_end), i.e. the last missing entry.
-            val2 = float(row[end]) if end < n else float('nan')
+            val2 = float(row[end]) if end < n else float('nan')  # the right endpoint is itself a missing observation.
             if np.isnan(val1) and np.isnan(val2):
                 val1 = 0.0
                 step = 0.0
@@ -70,15 +78,20 @@ def _interpolate(x):
 
 
 def _is_tiny(sigma):
-    # Armadillo norm(matrix, 1) is the maximum absolute column sum.
+    # (NQU):
+    # detects covariance matrices whose magnitude or diagonal entries have become excessively small.
+    # It prevents further learning iterations when the covariance estimates become potentially
+    # unsuitable for subsequent matrix inversions.
     return np.linalg.norm(sigma, ord=1) < 1e-10 or np.any(np.diag(sigma) < 1e-10)
 
 
 def forward(x, model, n, h, fast=False):
     ih = np.eye(h)
+
     mu = [None] * n
     v = [None] * n
     p = [None] * n
+
     mu[0] = model.mu0.copy()
     v[0] = model.Q0.copy()
 
@@ -121,6 +134,9 @@ def backward(mu, v, p, model, n):
     vhat = v[n - 1].copy()
     ezz[n - 1] = vhat + np.outer(ez[n - 1], ez[n - 1])
 
+    # (NQU):
+    # propagates information backwards through time to refine the hidden-state means and covariances.
+    # It simultaneously constructs the sufficient statistics required to update the dynamical model.
     for ii in range(n - 1, 0, -1):
         i = ii - 1
         j = solve(p[i].T, (v[i] @ model.A.T).T, assume_a='gen').T
@@ -132,6 +148,9 @@ def backward(mu, v, p, model, n):
     return ez, ezz, ez1z
 
 
+# (NQU):
+# learns the parameters of the linear dynamical system from the expected hidden states calculated by the backward pass.
+# It first aggregates the second moments and cross moments required for parameter estimation.
 def mle_lds(n, m, h, x, model, ez, ezz, ez1z):
     sz1z = np.zeros((h, h))
     szz = np.zeros((h, h))
@@ -165,6 +184,8 @@ def mle_lds(n, m, h, x, model, ez, ezz, ez1z):
 
 
 def estimate_missing(n, ez, model):
+    # (NQU):
+    # reconstructs the observations by projecting the smoothed hidden states into the original variable space.
     return np.column_stack([model.C @ ez[i] for i in range(n)])
 
 
@@ -188,23 +209,24 @@ def dynammo(x, h=0, max_iter=100, fast=False, *, seed=18931, initial_model=None,
 
     # The C++ calls arma_rng::set_seed(18931). NumPy's generator
     # does not reproduce Armadillo's exact random matrices.
+    # (NQU): Although both use the seed 18931, Armadillo and NumPy do not necessarily generate the same random sequences.
     rng = np.random.default_rng(seed)
+
     if initial_model is None:
-        model = DynaMMoModel(
-            np.eye(h) + rng.standard_normal((h, h)),
-            np.eye(m, h) + rng.standard_normal((m, h)),
-            np.eye(h), np.eye(m), rng.standard_normal(h), np.eye(h))
+        model = DynaMMoModel(np.eye(h) + rng.standard_normal((h, h)), np.eye(m, h) + rng.standard_normal((m, h)), np.eye(h), np.eye(m), rng.standard_normal(h), np.eye(h))
     else:
         model = DynaMMoModel(*(np.array(getattr(initial_model, field), dtype=np.float64, copy=True) for field in ('A', 'C', 'Q', 'R', 'mu0', 'Q0')))
 
-    missing = ~np.isfinite(x)
+    missing = ~np.isfinite(x)  # (NQU): Both consider all non-finite values as missing.
     x = _interpolate(x) if interpolate is None else interpolate(x)
     if x.shape != (m, n):
         raise ValueError('interpolate must return a matrix of the same shape')
 
     iteration = 0
-    while (iteration < max_iter and
-           not (_is_tiny(model.Q0) or _is_tiny(model.Q) or _is_tiny(model.R))):
+    # (NQU):
+    # recovery loop alternates between hidden-state inference and model parameter estimation.
+    # It updates missing observations until the maximum iteration or covariance stopping condition is reached.
+    while (iteration < max_iter and not (_is_tiny(model.Q0) or _is_tiny(model.Q) or _is_tiny(model.R))):
         iteration += 1
         mu, v, p = forward(x, model, n, h, fast)
         ez, ezz, ez1z = backward(mu, v, p, model, n)
@@ -214,6 +236,7 @@ def dynammo(x, h=0, max_iter=100, fast=False, *, seed=18931, initial_model=None,
 
     # SharedLibDynaMMo::verifyRecovery replaces NaNs (not infinities).
     x[np.isnan(x)] = np.sqrt(np.finfo(np.float64).max / 100000.0)
+
     return x
 
 

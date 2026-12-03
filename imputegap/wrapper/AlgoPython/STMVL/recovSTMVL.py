@@ -24,7 +24,7 @@ import numpy as np
 
 EARTH_RADIUS = 6378137.0
 
-
+# (NQU): It is an important compatibility mechanism, particularly for the custom regression solver.
 def _div(a, b):
     """IEEE-style floating division for the divisions present in the C++ code."""
     with np.errstate(divide='ignore', invalid='ignore', over='ignore'):
@@ -45,13 +45,15 @@ class ST_MVL:
         if self.missingMatrix.ndim != 2:
             raise ValueError('matrix must have two dimensions')
         self.rowCount, self.columnCount = self.missingMatrix.shape
-        self.alpha = float(alpha)
-        self.gamma = float(gamma)
+        self.alpha = float(alpha) # (NQU): alpha controls how quickly this influence decreases with geographical distance.
+        self.gamma = float(gamma) # (NQU): The parameter gamma controls the exponential decay of this influence.
         self.windowSize = int(windowSize)
         if self.windowSize < 0:
             raise ValueError('windowSize must be nonnegative (C++ accepts size_t)')
-        self.predictMatrix = self.missingMatrix.copy()
-        self.temporaryMatrix = self.missingMatrix.copy()
+        self.predictMatrix = self.missingMatrix.copy() # (NQU): The explicit .copy() calls in Python are necessary to prevent aliasing.
+        self.temporaryMatrix = self.missingMatrix.copy() # (NQU): The explicit .copy() calls in Python are necessary to prevent aliasing.
+
+        # (NQU): These dictionaries store the geographical relationships between stations. They provide the candidate station lists and distances used by the spatial and collaborative filtering views.
         self.distanceDic = {}
         self.stationDic = {}
 
@@ -83,11 +85,14 @@ class ST_MVL:
         return float(np.power(_div(1.0, dis), self.alpha))
 
     def ComputeTemporalWeight(self, timespan):
-        return self.gamma * (1.0 - self.gamma) ** (timespan - 1)
+        return self.gamma * math.pow(
+            1.0 - self.gamma,
+            float(timespan - 1)
+        )
 
     @staticmethod
     def RadToDeg(d):
-        # Name is misleading in the original, but formula is degrees -> radians.
+        # (NQU) Name is misleading in the original, but formula is degrees -> radians.
         return d * math.pi / 180.0
 
     def GeoDistance(self, lat1, lng1, lat2, lng2):
@@ -95,8 +100,16 @@ class ST_MVL:
         radLat2 = self.RadToDeg(lat2)
         a = radLat1 - radLat2
         b = self.RadToDeg(lng1) - self.RadToDeg(lng2)
-        inside = math.sin(a / 2.0) ** 2 + math.cos(radLat1) * math.cos(radLat2) * math.sin(b / 2.0) ** 2
-        return 2.0 * math.asin(math.sqrt(inside)) * EARTH_RADIUS
+        inside = (
+                math.sin(a / 2.0) ** 2
+                + math.cos(radLat1) * math.cos(radLat2)
+                * math.sin(b / 2.0) ** 2
+        )
+
+        s = 2.0 * math.asin(math.sqrt(inside))
+        s = s * EARTH_RADIUS
+
+        return s
 
     @staticmethod
     def _candidate_average(candidates):
@@ -122,6 +135,9 @@ class ST_MVL:
                 candidates[value] = candidates.get(value, 0.0) + weight
         return self._candidate_average(candidates)
 
+    # (NQU):
+    # SES represents the global temporal view and estimates missing observations using past and future values from
+    # the same station. Observations are weighted according to their temporal distance from the target timestamp.
     def SES(self, ti, tj, dataMatrix):
         candidates = {}
         for span in range(1, self.temporal_threshold + 1):
@@ -154,6 +170,9 @@ class ST_MVL:
             return _div(1.0, math.sqrt(offset) / count)
         return 0.0
 
+    # (NQU):
+    # UCF estimates a missing observation using other stations that exhibit similar temporal behaviour.
+    # Unlike IDW, the contribution of a station depends on observational similarity rather than geographical distance.
     def UCF(self, ti, tj, dataMatrix):
         candidates = {}
         for jj in self.stationDic[tj]:
@@ -164,6 +183,9 @@ class ST_MVL:
                     candidates[val] = candidates.get(val, 0.0) + sim
         return self._candidate_average(candidates)
 
+    # (NQU):
+    # This function compares the spatial observation patterns at two different timestamps. The resulting similarity
+    # determines how strongly a neighbouring timestamp contributes to the ICF prediction.
     def calItemEuclideanSim(self, ti, ii, tj, dataMatrix):
         offset, count = 0.0, 0
         for jj in self.stationDic[tj]:
@@ -175,6 +197,9 @@ class ST_MVL:
             return _div(1.0, math.sqrt(offset) / count)
         return 0.0
 
+    # (NQU):
+    # : ICF estimates missing observations using other timestamps with similar spatial observation patterns.
+    # It therefore captures local temporal relationships informed by the measurements of surrounding stations.
     def ICF(self, ti, tj, dataMatrix):
         candidates = {}
         halfWindow = self.windowSize // 2
@@ -206,6 +231,9 @@ class ST_MVL:
                 if self.ismissing(self.missingMatrix[i, j]):
                     self.GlobalViewCombine(i, j)
 
+    # (NQU):
+    # This function determines whether an observed value has sufficient spatial and temporal context to serve as
+    # a training example. It rejects cases where more than half of the relevant observations are missing.
     def checkContextData(self, ti, tj):
         count = 0
         for j in range(self.columnCount):
@@ -224,6 +252,10 @@ class ST_MVL:
             return 0
         return 1
 
+
+    # (NQU):
+    # constructs one training example containing the original observed value and its four estimated views. These
+    # examples are used to learn the coefficients of the final multi-view regression model.
     def outputCase(self, i, j, trainingMatrix, position):
         ucf = self.UCF(i, j, self.temporaryMatrix)
         icf = self.ICF(i, j, self.temporaryMatrix)
@@ -233,6 +265,9 @@ class ST_MVL:
             trainingMatrix[position, :] = [self.missingMatrix[i, j], ucf, idw, icf, ses]
         # The C++ retains the all-zero row if any view is missing.
 
+    # (NQU):
+    # generates a separate training dataset for each station. Each dataset contains the observations that
+    # satisfy the original spatial and temporal context requirements.
     def GenerateTrainingCase(self):
         trainingMatrices = []
         for j in range(self.columnCount):
@@ -241,63 +276,108 @@ class ST_MVL:
                 if not self.ismissing(self.missingMatrix[i, j]):
                     if self.checkContextData(i, j) == 1:
                         caseCount += 1
+
             training = np.zeros((caseCount, self.viewCount + 1), dtype=np.float64)
             counter = 0
+
             for i in range(self.rowCount):
                 if not self.ismissing(self.missingMatrix[i, j]):
                     if self.checkContextData(i, j) == 1:
                         self.outputCase(i, j, training, counter)
                         counter += 1
+
             trainingMatrices.append(training)
+
         return trainingMatrices
 
+    # (NQU):
+    # solves the linear system used to learn the four-view regression coefficients. Its behaviour is particularly
+    # important when the training matrix is singular or poorly conditioned.
     @staticmethod
     def chlk(a, n, m, d):
-        """Literal translation of the custom in-place C++ Cholesky solver.
-
-        `a` is the original flattened n*n buffer, `d` has length n*m.
-        Returns -2 on failed positive-definiteness check and leaves the
-        partially modified right-hand side exactly as the C++ would.
         """
+        Literal translation of the custom in-place C++ Cholesky solver.
+
+        a: Flattened n*n system matrix.
+        n: Dimension of the linear system.
+        m: Number of right-hand sides.
+        d: Right-hand side, overwritten with the solution.
+
+        Returns -2 if the diagonal validation fails, otherwise 2.
+        """
+
+        # Phase 1: Cholesky decomposition
+
         if a[0] + 1.0 == 1.0 or a[0] < 0.0:
             return -2
+
         a[0] = _sqrt(a[0])
+
         for j in range(1, n):
             a[j] = _div(a[j], a[0])
+
         for i in range(1, n):
             u = i * n + i
+
             for j in range(1, i + 1):
                 v = (j - 1) * n + i
                 a[u] -= a[v] * a[v]
+
             if a[u] + 1.0 == 1.0 or a[u] < 0.0:
                 return -2
+
             a[u] = _sqrt(a[u])
+
             if i != n - 1:
                 for j in range(i + 1, n):
                     v = i * n + j
+
                     for k in range(1, i + 1):
-                        a[v] -= a[(k - 1) * n + i] * a[(k - 1) * n + j]
+                        a[v] -= (
+                                a[(k - 1) * n + i]
+                                * a[(k - 1) * n + j]
+                        )
+
                     a[v] = _div(a[v], a[u])
+
+        # Phase 2: Forward substitution
+
         for j in range(m):
             d[j] = _div(d[j], a[0])
+
             for i in range(1, n):
                 u = i * n + i
                 v = i * m + j
+
                 for k in range(1, i + 1):
-                    d[v] -= a[(k - 1) * n + i] * d[(k - 1) * m + j]
+                    d[v] -= (
+                            a[(k - 1) * n + i]
+                            * d[(k - 1) * m + j]
+                    )
+
                 d[v] = _div(d[v], a[u])
+
+        # Phase 3: Backward substitution
+
         for j in range(m):
             u = (n - 1) * m + j
             d[u] = _div(d[u], a[n * n - 1])
+
             for k in range(n - 1, 0, -1):
                 u = (k - 1) * m + j
+
                 for i in range(k, n):
                     v = (k - 1) * n + i
                     d[u] -= a[v] * d[i * m + j]
+
                 v = (k - 1) * n + k - 1
                 d[u] = _div(d[u], a[v])
+
         return 2
 
+    # (NQU):
+    # constructs the normal equations for the multi-view linear regression and solves them using the custom Cholesky
+    # solver. It also computes regression diagnostics from the learned coefficients and training observations.
     def sqt2(self, x, y, a, dt, v):
         m, n = x.shape  # x has 4 rows, one column per training case
         mm = m + 1
@@ -333,9 +413,9 @@ class ST_MVL:
             p = a[m]
             for j in range(m):
                 p += a[j] * x[j, i]
-            q += (y[i] - p) ** 2
-            e += (y[i] - yy) ** 2
-            u += (yy - p) ** 2
+            q += (y[i] - p) * (y[i] - p)
+            e += (y[i] - yy) * (y[i] - yy)
+            u += (yy - p) * (yy - p)
         s = _sqrt(_div(q, n))
         r = _sqrt(1.0 - _div(q, e))
         for j in range(m):
@@ -345,10 +425,13 @@ class ST_MVL:
                 for k in range(m):
                     if k != j:
                         pp += a[k] * x[k, i]
-                p += (y[i] - pp) ** 2
+                p += (y[i] - pp) * (y[i] - pp)
             v[j] = _sqrt(1.0 - _div(q, p))
         dt[:] = [q, s, r, u]
 
+    # (NQU):
+    # trains one linear regression model for each station using its generated training matrix.
+    # Each model contains four view coefficients and one intercept.
     def FourView(self, sensorCount, trainingMatrices):
         equation = np.zeros((sensorCount, self.viewCount + 1))
         for j in range(sensorCount):
@@ -361,6 +444,9 @@ class ST_MVL:
             equation[j, :] = a
         return equation
 
+    # (NQU):
+    # combines the four estimation views using the coefficients learned for the target station.
+    # If any view is unavailable, it falls back to the preliminary global estimation.
     def MVL(self, i, j, equation):
         ucf = self.UCF(i, j, self.temporaryMatrix)
         icf = self.ICF(i, j, self.temporaryMatrix)
@@ -373,6 +459,10 @@ class ST_MVL:
         else:
             self.predictMatrix[i, j] = self.temporaryMatrix[i, j]
 
+
+    # (NQU):
+    # applies the multi-view model to every originally missing observation. It preserves the originally available
+    # measurements and replaces the incomplete matrix with the recovered predictions.
     def doSTMVL(self, equation):
         for i in range(self.rowCount):
             for j in range(self.columnCount):

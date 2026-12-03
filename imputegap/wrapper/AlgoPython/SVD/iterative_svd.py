@@ -36,9 +36,9 @@ F32PREC = np.finfo(np.float32).eps
 class IterativeSVD(Solver):
     def __init__(
             self,
-            rank=10,
+            rank,
             convergence_threshold=0.00001,
-            max_iters=200,
+            max_iters=100,
             gradual_rank_increase=True,
             svd_algorithm="arpack",
             init_fill_method="zero",

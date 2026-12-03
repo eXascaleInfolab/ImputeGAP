@@ -64,8 +64,6 @@ class Solver(object):
         if not missing.any():
             warnings.simplefilter("always")
             warnings.warn("Input matrix is not missing any values")
-        if missing.all():
-            raise ValueError("Input matrix must have some non-missing values")
 
     def _fill_columns_with_fn(self, X, missing_mask, col_fn):
         for col_idx in range(X.shape[1]):
@@ -135,12 +133,13 @@ class Solver(object):
         Check to make sure that the input matrix and its mask of missing
         values are valid. Returns X and missing mask.
         """
-        X = check_array(X, ensure_all_finite=False)
-        if X.dtype != "f" and X.dtype != "d":
-            X = X.astype(float)
-
+        X = check_array(
+            X,
+            dtype=np.float64,
+            ensure_all_finite=False
+        )
         self._check_input(X)
-        missing_mask = np.isnan(X)
+        missing_mask = ~np.isfinite(X) # (NQU): The C++ implementation identifies all non-finite values not just NaNs
         self._check_missing_value_mask(missing_mask)
         return X, missing_mask
 

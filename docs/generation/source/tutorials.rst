@@ -32,7 +32,7 @@ To load and plot the eeg-alcohol dataset from the library:
 
 
 
-The module ``ts.datasets`` contains all the publicly available datasets provided by the library. They can be listed as follows:
+The attribute ``ts.datasets`` contains all the publicly available datasets provided by the library. They can be listed as follows:
 
 .. code-block:: python
 
@@ -105,7 +105,7 @@ As example, we show how to contaminate the eeg-alcohol dataset with the MCAR pat
 
 
 
-All missingness patterns developed in ImputeGAP are available in the ``ts.patterns`` module. They can be listed as follows:
+All missingness patterns developed in ImputeGAP are available in the ``ts.patterns`` attribute. They can be listed as follows:
 
 .. code-block:: python
 
@@ -152,7 +152,7 @@ Let's illustrate the imputation using the CDRec algorithm from the Matrix Comple
     # contaminate the time series
     ts_m = GenGAP.mcar(input_data=ts.data)
 
-    # impute the contaminated series
+    # impute the incomplete series
     imputer = Imputation.MatrixCompletion.CDRec(incomp_data=ts_m, use_cuda=0)
     imputer.impute()
 
@@ -178,7 +178,7 @@ CPU or GPU can be selected manually or automatically through the imputation para
 
 
 
-All algorithms developed in ImputeGAP are available in the ``ts.algorithms`` module. They can be listed as follows:
+All algorithms developed in ImputeGAP are available in the ``ts.algorithms`` attribute. They can be listed as follows:
 
 .. code-block:: python
 
@@ -206,7 +206,7 @@ To impute a dataset that already contains missing values (NaNs), load it directl
     ts.load_series(data="chlorine_miss.txt", normalizer=None)
     print(f"\nSample data:\n{ts.data[:30, 0]}\n")
 
-    # skip the contamination and impute the series
+    # skip the contamination and impute the incomplete series
     imputer = Imputation.MatrixCompletion.CDRec(incomp_data=ts.data, use_cuda=0)
     imputer.impute()
     print(f"\nReconstructed data:\n{imputer.recov_data[:30, 0]}\n")
@@ -318,7 +318,7 @@ The benchmarking module can be utilized as follows:
 Downstream
 ----------
 
-ImputeGAP includes a dedicated module for systematically evaluating the impact of data imputation on downstream tasks. Currently, forecasting is the primary supported task, with plans to expand to additional tasks in the future.
+ImputeGAP implements a functionality to evaluate the impact of data imputation on downstream tasks. It can be called using two modules: Artifact and Task. We will illustrate the downstream functionality using forecasting as a main task.
 
 .. code-block:: python
 
@@ -338,20 +338,20 @@ ImputeGAP includes a dedicated module for systematically evaluating the impact o
     # contaminate the time series
     ts_m = GenGAP.mcar(input_data=ts.data, rate_series=0.2, offset=0, reverse=True)
 
-    # define and impute the contaminated series
-    imputer = Imputation.MatrixCompletion.CDRec(incomp_data=ts_m)
+    # impute the incomplete series
+    imputer = Imputation.DeepLearning.SAITS(incomp_data=ts_m)
     imputer.impute()
 
-    # define the parameters for the downstream model
+    # define the downstream options
     forecaster = Forecaster(artifact=Artifact(model="chronos", horizon=128, season=24), pipeline=True)
 
-    # compute the downstream analysis and display the results
+    # compute and display the forecasting result after imputation
     imputer.score(input_data=ts.data, recov_data=imputer.recov_data, downstream=forecaster)
 
 
 
 
-All downstream models developed in ImputeGAP are available in the ``ts.forecasters`` module. They can be listed as follows:
+All downstream models developed in ImputeGAP are available in the ``ts.forecasters`` attribute. They can be listed as follows:
 
 .. code-block:: python
 
@@ -402,7 +402,7 @@ Let's illustrate the explainer using the CDRec algorithm and MCAR missingness pa
     exp.show()
 
 
-All feature extractors developed in ImputeGAP are available in the ``ts.extractors`` module. They can be listed as follows:
+All feature extractors developed in ImputeGAP are available in the ``ts.extractors`` attribute. They can be listed as follows:
 
 .. code-block:: python
 

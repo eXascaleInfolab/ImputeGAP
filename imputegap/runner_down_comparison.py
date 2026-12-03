@@ -16,7 +16,7 @@ ts_m = GenGAP.mcar(input_data=ts.data, rate_series=0.4, offset=0, reverse=True)
 # define the downstream options
 downstream = Downstream(input_data=ts.data, incomp_data=ts_m)
 
-# launch the analysis
+# produce the downstream comparison
 comparison = downstream.eval(imp_algs=["SAITS", "MeanImpute"],
                              model="chronos",
                              horizons=[128],

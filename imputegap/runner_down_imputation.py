@@ -14,12 +14,12 @@ ts.load_series(data="chlorine", normalizer="z_score")
 # contaminate the time series
 ts_m = GenGAP.mcar(input_data=ts.data, rate_series=0.2, offset=0, reverse=True)
 
-# define and impute the contaminated series
+# impute the incomplete series
 imputer = Imputation.MatrixCompletion.CDRec(incomp_data=ts_m)
 imputer.impute()
 
-# define the parameters for the downstream model
+# define the downstream options
 forecaster = Forecaster(artifact=Artifact(model="chronos", horizon=128, season=24), pipeline=True)
 
-# compute the downstream analysis and display the results
+# compute and display the forceasting result after imputation
 imputer.score(input_data=ts.data, recov_data=imputer.recov_data, downstream=forecaster)

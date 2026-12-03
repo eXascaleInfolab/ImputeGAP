@@ -4,7 +4,7 @@ from imputegap.wrapper.AlgoPython.TimesNet.recovTimesNet import recovTimesNet
 from imputegap.tools import utils
 
 
-def timesnet(incomp_data, seq_len=-1, batch_size=-1, top_k=5, epochs=10, gpt_layers=3, num_workers=0, tr_ratio=0.7, seed=42, logs=True, use_cuda=0, verbose=True):
+def timesnet(incomp_data, seq_len=-1, batch_size=-1, top_k=5, epochs=10, gpt_layers=3, num_workers=0, tr_ratio=0.7, seed=2021, logs=True, use_cuda=0, verbose=True):
     """
     Perform imputation using TimesNet algorithm.
 
@@ -61,6 +61,9 @@ def timesnet(incomp_data, seq_len=-1, batch_size=-1, top_k=5, epochs=10, gpt_lay
     ----------
     Cheng, Jinguo and Yang, Chunwei and Cai, Wanlin and Liang, Yuxuan and Wen, Qingsong and Wu, Yuankai: "NuwaTS: Mending Every Incomplete Time Series", arXiv'2024
     https://github.com/Chengyui/NuwaTS/tree/master
+
+    original: https://github.com/thuml/TimesNet
+    Haixu Wu and Tengge Hu and Yong Liu and Hang Zhou and Jianmin Wang and Mingsheng Long: TimesNet: Temporal 2D-Variation Modeling for General Time Series Analysis},
     """
     start_time = time.time()  # Record start time
     use_cuda = utils.check_cuda(use_cuda=use_cuda, verbose=verbose)

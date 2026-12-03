@@ -4,7 +4,7 @@ from imputegap.wrapper.AlgoPython.BRITS.recovBRITS import recovBRITS
 from imputegap.tools import utils
 
 
-def brits(incomp_data, model="rits_i", seq_len=24, epochs=50, batch_size=64, sliding_windows=1, hidden_layers=108, impute_weight=0.3, num_workers=0, seed=42, tr_ratio=0.9, logs=True, use_cuda=0, verbose=True):
+def brits(incomp_data, model="brits", seq_len=24, epochs=100, batch_size=64, sliding_windows=1, hidden_layers=108, impute_weight=0.3, num_workers=0, seed=42, tr_ratio=0.9, logs=True, use_cuda=0, verbose=True):
     """
     Perform imputation using the BRITS algorithm.
 
@@ -69,6 +69,7 @@ def brits(incomp_data, model="rits_i", seq_len=24, epochs=50, batch_size=64, sli
     References
     ----------
     Cao, W., Wang, D., Li, J., Zhou, H., Li, L. & Li, Y. BRITS: Bidirectional Recurrent Imputation for Time Series. Advances in Neural Information Processing Systems, 31 (2018). https://proceedings.neurips.cc/paper_files/paper/2018/file/734e6bfcd358e25ac1db0a4241b95651-Paper.pdf
+    https://github.com/caow13/BRITS
     """
     start_time = time.time()  # Record start time
     use_cuda = utils.check_cuda(use_cuda=use_cuda, verbose=verbose)

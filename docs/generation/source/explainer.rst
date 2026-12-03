@@ -41,7 +41,7 @@ Let's illustrate the explainer using the CDRec algorithm and MCAR missingness pa
     exp.show()
 
 
-All feature extractors developed in ImputeGAP are available in the ``ts.extractors`` module, which can be listed as follows:
+All feature extractors developed in ImputeGAP are available in the ``ts.extractors`` attribute, which can be listed as follows:
 
 .. code-block:: python
 
