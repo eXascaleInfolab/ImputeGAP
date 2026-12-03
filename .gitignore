@@ -108,3 +108,7 @@ venv/
 build/
 dist/
 *.egg-info/
+
+# Generated caching directories
+_caching/
+imputegap/_runners/imputegap_assets/*
