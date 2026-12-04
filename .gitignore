@@ -93,6 +93,9 @@ __pycache__/
 # Testing cache
 .pytest_cache/
 
+# Mypy cache
+.mypy_cache/
+
 # IDE configuration
 .idea/
 .vscode/

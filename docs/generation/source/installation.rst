@@ -22,7 +22,7 @@ ImputeGAP is compatible with Python>=3.11 and Unix/WSL environment.
 
                 git clone https://github.com/eXascaleInfolab/ImputeGAP.git
                 cd ImputeGAP/
-                source imputegap_lib.sh
+                source imputegap_lib.sh  # install all C++, Python, and visualization dependencies
 
 
         Run the following command to install the latest version of ImputeGAP:
@@ -41,7 +41,7 @@ ImputeGAP is compatible with Python>=3.11 and Unix/WSL environment.
 
                 git clone https://github.com/eXascaleInfolab/ImputeGAP.git
                 cd ImputeGAP/
-                source imputegap_source.sh
+                source imputegap_source.sh   # install all C++, Python, and visualization dependencies
 
                 pip install -e . # local installation
 
