@@ -22,7 +22,7 @@ if [ "$OS" = "Linux" ]; then
 
     sudo apt-get update
 
-    sudo apt install -y \
+    sudo apt install \
         build-essential \
         libssl-dev \
         zlib1g-dev \
