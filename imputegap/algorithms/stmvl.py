@@ -18,10 +18,10 @@ def native_stmvl(__py_matrix, __py_window, __py_gamma, __py_alpha, __verbose=Tru
         The window size for the temporal component in the STMVL algorithm.
 
     __py_gamma : float
-        The smoothing parameter for temporal weight (0 < gamma < 1).
+        controls the exponential decay of this influence.
 
     __py_alpha : float
-        The power for the spatial weight.
+        controls how quickly this influence decreases with geographical distance.
 
     __verbose : bool, optional
         Whether to display the contamination information (default is False).
@@ -90,10 +90,10 @@ def stmvl(incomp_data, window_size=7, gamma=0.85, alpha=2, logs=True, language="
         window size for temporal component
 
     gamma : float
-        smoothing parameter for temporal weight
+        controls the exponential decay of this influence.
 
     alpha : float
-        power for spatial weight
+        controls how quickly this influence decreases with geographical distance.
 
     logs : bool, optional
         Whether to log the execution time (default is True).

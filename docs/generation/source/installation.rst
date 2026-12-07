@@ -22,7 +22,7 @@ ImputeGAP is compatible with Python>=3.11 and Unix/WSL environment.
 
                 git clone https://github.com/eXascaleInfolab/ImputeGAP.git
                 cd ImputeGAP/
-                source imputegap_lib.sh
+                source imputegap_lib.sh  # install all C++, Python, and visualization dependencies
 
 
         Run the following command to install the latest version of ImputeGAP:
@@ -41,7 +41,7 @@ ImputeGAP is compatible with Python>=3.11 and Unix/WSL environment.
 
                 git clone https://github.com/eXascaleInfolab/ImputeGAP.git
                 cd ImputeGAP/
-                source imputegap_source.sh
+                source imputegap_source.sh   # install all C++, Python, and visualization dependencies
 
                 pip install -e . # local installation
 
@@ -62,13 +62,14 @@ ImputeGAP is compatible with Python>=3.11 and Unix/WSL environment.
 
                 .. code-block:: powershell
 
-                    docker run -p 8888:8888 qnater/imputegap:1.1.3
+                    docker run -p 127.0.0.1:8888:8888 qnater/imputegap:1.1.3
 
-                Open the following link:
+                Once the container is running, copy and paste the Jupyter Notebook URL containing the automatically generated authentication token from your terminal into your web browser:
 
                 .. code-block:: powershell
 
                     http://127.0.0.1:8888
+
 
 
             .. tab:: MacOS
@@ -84,9 +85,9 @@ ImputeGAP is compatible with Python>=3.11 and Unix/WSL environment.
 
                 .. code-block:: powershell
 
-                    docker run -p 8888:8888 qnater/imputegap:1.1.3
+                    docker run -p 127.0.0.1:8888:8888 qnater/imputegap:1.1.3
 
-                Open the following link:
+                Once the container is running, copy and paste the Jupyter Notebook URL containing the automatically generated authentication token from your terminal into your web browser:
 
                 .. code-block:: powershell
 

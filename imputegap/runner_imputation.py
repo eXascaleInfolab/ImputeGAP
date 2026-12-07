@@ -13,7 +13,7 @@ ts.load_series(data="eeg-alcohol", normalizer="z_score", nbr_series=32, nbr_val=
 # contaminate the time series
 ts_m = GenGAP.mcar(input_data=ts.data)
 
-# impute the contaminated series
+# impute the incomplete series
 imputer = Imputation.MatrixCompletion.CDRec(incomp_data=ts_m, use_cuda=0)
 imputer.impute()
 

@@ -85,6 +85,9 @@ def iterative_svd(incomp_data, rank=3, logs=True, verbose=True, language="python
         >>> recov_data = iterative_svd(incomp_data=incomp_data, truncation_rank=1, logs=True)
         >>> print(recov_data)
 
+    References
+    ----------
+    SOURCE: https://github.com/iskandr/fancyimpute/  Apache License
     """
     start_time = time.time()  # Record start time
 

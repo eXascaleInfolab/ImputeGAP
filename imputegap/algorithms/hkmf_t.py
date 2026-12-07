@@ -58,6 +58,8 @@ def hkmf_t(incomp_data, tags=None, seq_len=7, blackouts_begin=None, blackouts_en
     ----------
     L. Wang, S. Wu, T. Wu, X. Tao and J. Lu, "HKMF-T: Recover From Blackouts in Tagged Time Series With Hankel Matrix Factorization," in IEEE Transactions on Knowledge and Data Engineering, vol. 33, no. 11, pp. 3582-3593, 1 Nov. 2021, doi: 10.1109/TKDE.2020.2971190. keywords: {Time series analysis;Matrix decomposition;Market research;Meteorology;Sparse matrices;Indexes;Software;Tagged time series;missing value imputation;blackouts;hankel matrix factorization}
     https://github.com/wangliang-cs/hkmf-t?tab=readme-ov-file
+
+    Mulan Permissive Software License，Version 2
     """
     start_time = time.time()  # Record start time
     _ = utils.check_cuda(use_cuda=use_cuda, exception="HKMF-T", verbose=verbose)

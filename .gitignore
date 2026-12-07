@@ -83,3 +83,35 @@ build_script.txt
 !/imputegap/imputegap_assets/**/.gitkeep
 !/imputegap/imputegap_assets/**/*.toml
 
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Testing cache
+.pytest_cache/
+
+# Mypy cache
+.mypy_cache/
+
+# IDE configuration
+.idea/
+.vscode/
+
+# Jupyter checkpoints
+.ipynb_checkpoints/
+
+# Python virtual environments
+.venv/
+venv/
+
+# Build artifacts
+build/
+dist/
+*.egg-info/
+
+# Generated caching directories
+_caching/
+imputegap/_runners/imputegap_assets/*

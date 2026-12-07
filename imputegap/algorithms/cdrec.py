@@ -101,6 +101,11 @@ def cdrec(incomp_data, rank=3, iteration=100, epsilon=0.000001, logs=True, verbo
         recov_data = cdrec(incomp_data=incomp_data, rank=2, iterations=100, epsilon=0.000001, logs=True)
         print(recov_data)
 
+    References
+    ----------
+    Khayati, M., Cudré-Mauroux, P. & Böhlen, M.H. Scalable recovery of missing blocks in time series with high and low cross-correlations. Knowl Inf Syst 62, 2257–2280 (2020). https://doi.org/10.1007/s10115-019-01421-7
+    https://rdcu.be/b32bv
+    https://github.com/eXascaleInfolab/2019_kais-bench
     """
 
     rank = utils.control_boundaries(rank=rank, boundary=incomp_data.shape[1])

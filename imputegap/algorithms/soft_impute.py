@@ -26,6 +26,8 @@ def native_soft_impute(__py_matrix, __py_max_rank, __verbose=True):  # noqa: PYI
     References
     ----------
     R. Mazumder, T. Hastie, and R. Tibshirani. Spectral regularization algorithms for learning large incomplete matrices. Journal of Machine Learning Research, 11:2287–2322, 2010.
+
+    Apache License
     """
 
     shared_lib = utils.load_share_lib("lib_soft_impute", verbose=__verbose)
@@ -51,7 +53,7 @@ def native_soft_impute(__py_matrix, __py_max_rank, __verbose=True):  # noqa: PYI
     return __py_imputed_matrix;
 
 
-def soft_impute(incomp_data, max_rank=6, logs=True, verbose=True, language="python", lib_path=None):
+def soft_impute(incomp_data, max_rank=3, logs=True, verbose=True, language="python", lib_path=None):
     """
     Soft Impute algorithm for matrix imputation.
 

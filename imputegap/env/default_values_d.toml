@@ -1,6 +1,7 @@
 # IMPUTATION DEFAULT VALUES ==========================================================================
 
-#[your_algo_name]
+
+#[your_algo_name] #env-params-contribution
 #param_1 = 3
 #param_2 = "test"
 #param_3 = 0.01
@@ -8,15 +9,14 @@
 [mean_impute]
 logic = "mean"
 
-
 # ALGORITHM DEFAULT VALUES : MATRIX COMPLETION
 [cdrec]
-rank = 2  # 2: default  |  3:opti_f   |
+rank = 3  # 2: default  |  3:opti_f   |
 epsilon = 0.000001
 epsilon_str = "E-6"
 iteration = 100
 
-[cdrec2] 
+[cdrec2]
 rank = 2
 epsilon = 0.000001
 epsilon_str = "E-6"
@@ -33,7 +33,7 @@ rank = 3
 regularization = 0.6
 
 [soft_impute]
-max_rank = 6  # 6: default  |  20:opti_f  |
+max_rank = 3  # 6: default  |  20:opti_f  |
 
 [spirit]
 k = 4
@@ -64,12 +64,6 @@ max_iter = 5000
 learning_neighbors = 10
 algorithm_code = "iim 2"
 
-#[mice]
-#max_iter = 1
-#tol = 0.001
-#initial_strategy = "mean"
-#seed = 42
-
 
 # optimizer mice
 [mice]
@@ -86,7 +80,7 @@ max_features = "sqrt"
 seed = 42
 
 [xgboost]
-n_estimators = 2      # 2: default  |  10:opti_f  |
+n_estimators = 100      # 2: default  |  10:opti_f  |
 seed = 42
 
 
@@ -114,14 +108,7 @@ weights = "uniform"
 method = "linear"
 poly_order = 2
 
-
 # ALGORITHM DEFAULT VALUES : DEEP LEARNING
-#[mrnn]
-#hidden_dim = -1
-#learning_rate = 0.01
-#iterations = 20
-#sequence_length = 7
-
 [mrnn]
 seq_len = 24
 epochs = 50
@@ -185,14 +172,6 @@ max_iter = 20
 tol = 6
 random_init = false
 
-#[miss_net]
-#n_components = 15
-#alpha = 0.5
-#beta = 0.1
-#n_cl = 1
-#max_iter = 15
-#tol = 5
-#random_init = false
 
 [gain]
 batch_size = 128
@@ -634,11 +613,6 @@ n_estimators=25
 n_jobs=1
 random_state=182322303
 
-#[classifier-arsenal]
-##num_kernels=500
-#n_estimators=5
-#n_jobs=1
-#random_state=182322303
 
 [classifier-rocket]
 num_kernels=10000

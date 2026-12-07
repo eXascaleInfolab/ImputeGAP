@@ -62,6 +62,8 @@ def moment(incomp_data, model="training-shot", model_size="high", use_mean=False
     MOMENT: A Family of Open Time-series Foundation Models
     Mononito Goswami, Konrad Szafer, Arjun Choudhry, Yifu Cai, Shuo Li, Artur Dubrawski Proceedings of the 41st International Conference on Machine Learning, PMLR 235:16115-16152, 2024.
     https://proceedings.mlr.press/v235/goswami24a.html
+
+    https://github.com/moment-timeseries-foundation-model/moment-research
     """
     start_time = time.time()  # Record start time
     use_cuda = utils.check_cuda(use_cuda=use_cuda, verbose=verbose)

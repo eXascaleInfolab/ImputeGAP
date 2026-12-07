@@ -56,7 +56,7 @@ CPU or GPU can be selected manually or automatically through the imputation para
 
 
 
-All algorithms developed in ImputeGAP are available in the ``ts.algorithms`` module. They can be listed as follows:
+All algorithms developed in ImputeGAP are available in the ``ts.algorithms`` attribute. They can be listed as follows:
 
 .. code-block:: python
 

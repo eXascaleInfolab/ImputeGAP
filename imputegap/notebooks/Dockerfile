@@ -26,4 +26,4 @@ RUN mkdir -p /root/imputegap_assets
 EXPOSE 8888
 
 # Print version and launch Jupyter
-CMD ["sh", "-c", "imputegap; jupyter trust /root/*.ipynb; jupyter notebook --notebook-dir=/root --ip=0.0.0.0 --port=8888 --no-browser --allow-root --IdentityProvider.token='' --ServerApp.password=''"]
+CMD ["sh", "-c", "imputegap; jupyter trust /root/*.ipynb; jupyter notebook --notebook-dir=/root --ip=0.0.0.0 --port=8888 --no-browser --allow-root"]

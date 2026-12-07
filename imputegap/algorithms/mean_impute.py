@@ -5,7 +5,7 @@ from imputegap.tools import utils # access into imputegap utilities
 # create a directory for your algorithm and a recov python file with its logic
 from imputegap.wrapper.AlgoPython.MeanImpute.recovMeanImpute import recovMeanImpute
 
-def mean_impute(incomp_data, logic="test", logs=None, use_cuda=0, verbose=True):
+def mean_impute(incomp_data, logic="mean", logs=None, use_cuda=0, verbose=True):
     """
     Impute NaN values with the mean value of the time series.
 

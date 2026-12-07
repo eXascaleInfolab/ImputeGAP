@@ -44,6 +44,8 @@ def miss_forest(incomp_data, n_estimators=100, max_iter=5, max_features='sqrt', 
     Daniel J. Stekhoven, Peter Bühlmann, MissForest—non-parametric missing value imputation for mixed-type data, Bioinformatics, Volume 28, Issue 1, January 2012, Pages 112–118, https://doi.org/10.1093/bioinformatics/btr597
     https://github.com/yuenshingyan/MissForest
     https://pypi.org/project/MissForest/
+
+    3-Clause BSD
     """
 
     incomp_data = incomp_data.copy()

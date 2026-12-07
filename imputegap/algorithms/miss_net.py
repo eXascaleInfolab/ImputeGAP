@@ -57,7 +57,7 @@ def miss_net(incomp_data, n_components=20, alpha=0.5, beta=0.1, n_cl=1, max_iter
     References
     ----------
     Kohei Obata, Koki Kawabata, Yasuko Matsubara, and Yasushi Sakurai. 2024. Mining of Switching Sparse Networks for Missing Value Imputation in Multivariate Time Series. In Proceedings of the 30th ACM SIGKDD Conference on Knowledge Discovery and Data Mining (KDD '24). Association for Computing Machinery, New York, NY, USA, 2296–2306. https://doi.org/10.1145/3637528.3671760
-
+    https://github.com/KoheiObata/MissNet
     """
 
     start_time = time.time()  # Record start time

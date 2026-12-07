@@ -216,7 +216,7 @@ As example, we show how to contaminate the eeg-alcohol dataset with the MCAR pat
 
 
 
-All missingness patterns developed in ImputeGAP are available in the ``ts.patterns`` module. They can be listed as follows:
+All missingness patterns developed in ImputeGAP are available in the ``ts.patterns`` attribute. They can be listed as follows:
 
 .. code-block:: python
 

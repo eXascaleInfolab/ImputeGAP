@@ -11,7 +11,7 @@ print(f"\nImputation algorithms : {ts.algorithms}")
 ts.load_series(data="chlorine_miss.txt", normalizer=None)
 print(f"\nSample data:\n{ts.data[:30, 0]}\n")
 
-# skip the contamination and impute the series
+# skip the contamination and impute the incomplete series
 imputer = Imputation.MatrixCompletion.CDRec(incomp_data=ts.data, use_cuda=0)
 imputer.impute()
 print(f"\nReconstructed data:\n{imputer.recov_data[:30, 0]}\n")

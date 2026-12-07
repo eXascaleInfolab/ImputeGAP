@@ -4,7 +4,7 @@ from imputegap.wrapper.AlgoPython.GPT4TS.recovGPT4TS import recovGPT4TS
 from imputegap.tools import utils
 
 
-def gpt4ts(incomp_data, seq_len=-1, batch_size=-1, epochs=10, gpt_layers=3, num_workers=0, tr_ratio=0.7, seed=42, logs=True, use_cuda=0, verbose=True):
+def gpt4ts(incomp_data, seq_len=-1, batch_size=-1, epochs=10, gpt_layers=3, num_workers=0, tr_ratio=0.7, seed=2021, logs=True, use_cuda=0, verbose=True):
     """
     Perform imputation using GPT4TS
 
@@ -60,6 +60,9 @@ def gpt4ts(incomp_data, seq_len=-1, batch_size=-1, epochs=10, gpt_layers=3, num_
     ----------
     Cheng, Jinguo and Yang, Chunwei and Cai, Wanlin and Liang, Yuxuan and Wen, Qingsong and Wu, Yuankai: "NuwaTS: Mending Every Incomplete Time Series", arXiv'2024
     https://github.com/Chengyui/NuwaTS/tree/master
+
+    Original: https://github.com/ekto42/GPT4TS
+    Tian Zhou, Peisong Niu, Xue Wang, Liang Sun, Rong Jin, "One Fits All: Power General Time Series Analysis by Pretrained LM,", NeurIPS, 2023.
     """
     start_time = time.time()  # Record start time
     use_cuda = utils.check_cuda(use_cuda=use_cuda, verbose=verbose)

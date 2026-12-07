@@ -190,7 +190,7 @@ docker run -p 8888:8888 qnater/imputegap:1.1.21
 
 ## Dataset Loading
 
-ImputeGAP comes with several time series datasets. The list of datasets is described [here](https://imputegap.readthedocs.io/en/latest/gapgeneration.html).
+ImputeGAP comes with several time series datasets. The list of datasets is described [here](https://imputegap.readthedocs.io/en/latest/data_loading.html).
 
 As an example, we use the eeg-alcohol dataset, composed of individuals with a genetic predisposition to alcoholism. The dataset contains measurements from 64 electrodes placed on subject’s scalps, sampled at 256 Hz. The dimensions of the dataset are 64 series, each containing 256 values.
 
@@ -216,7 +216,7 @@ ts.print(nbr_series=4, nbr_val=4)
 ts.plot(input_data=ts.data, nbr_series=9, nbr_val=100, save_path="./imputegap_assets")
 ```
 
-The module ``ts.datasets`` contains all the publicly available datasets provided by the library, which can be listed as follows:
+The attribute ``ts.datasets`` contains all the publicly available datasets provided by the library, which can be listed as follows:
 
 ```python
 from imputegap.recovery.manager import TimeSeries
@@ -256,7 +256,7 @@ ts_m = GenGAP.mcar(input_data=ts.data, rate_dataset=0.2, rate_series=0.4, block_
 ts.plot(input_data=ts.data, incomp_data=ts_m, nbr_series=9, subplot=True, save_path="./imputegap_assets/contamination")
 ```
 
-All missingness patterns developed in ImputeGAP are available in the ``ts.patterns`` module. They can be listed as follows:
+All missingness patterns developed in ImputeGAP are available in the ``ts.patterns`` attribute. They can be listed as follows:
 
 ```python
 from imputegap.recovery.manager import TimeSeries
@@ -294,7 +294,7 @@ ts.load_series(data="eeg-alcohol", normalizer="z_score", nbr_series=32, nbr_val=
 # contaminate the time series
 ts_m = GenGAP.mcar(input_data=ts.data)
 
-# impute the contaminated series
+# impute the incomplete series
 imputer = Imputation.MatrixCompletion.CDRec(incomp_data=ts_m, use_cuda=0)
 imputer.impute()
 
@@ -317,7 +317,7 @@ CPU or GPU can be selected manually or automatically through the imputation para
 imputer = Imputation.LLMs.GPT4TS(incomp_data=ts_m, use_cuda=1)
 ```
 
-All algorithms developed in ImputeGAP are available in the ``ts.algorithms`` module, which can be listed as follows:
+All algorithms developed in ImputeGAP are available in the ``ts.algorithms`` attribute, which can be listed as follows:
 ```python
 from imputegap.recovery.manager import TimeSeries
 ts = TimeSeries()
@@ -406,13 +406,12 @@ bench.subplots.show()
 
 
 ## Downstream
-ImputeGAP includes a dedicated module for systematically evaluating the impact of data imputation on downstream tasks. Currently, forecasting is the primary supported task, with plans to expand to additional applications in the future.
+ImputeGAP implements a functionality to evaluate the impact of data imputation on downstream tasks. It can be called using two modules: Artifact and Task.
 
 ### Example Downstream
 You can find this example in the file [`runner_down_imputation.py`](https://github.com/eXascaleInfolab/ImputeGAP/blob/main/imputegap/runner_down_imputation.py).
 
-Below is an example of how to call the  process for the model Prophet by defining a dictionary for the evaluator and selecting the model:
-downstream
+We will illustrate the downstream functionality using forecasting as a main task.
 
 ```python
 # ImputeGAP imports
@@ -431,18 +430,18 @@ ts.load_series(data="chlorine", normalizer="z_score")
 # contaminate the time series
 ts_m = GenGAP.mcar(input_data=ts.data, rate_series=0.2, offset=0, reverse=True)
 
-# define and impute the contaminated series
-imputer = Imputation.MatrixCompletion.CDRec(incomp_data=ts_m)
+# impute the incomplete series
+imputer = Imputation.DeepLearning.SAITS(incomp_data=ts_m)
 imputer.impute()
 
-# define the parameters for the downstream model
+# define the downstream options
 forecaster = Forecaster(artifact=Artifact(model="chronos", horizon=128, season=24), pipeline=True)
 
-# compute the downstream analysis and display the results
+# compute and display the forecasting result after imputation
 imputer.score(input_data=ts.data, recov_data=imputer.recov_data, downstream=forecaster)
 ```
 
-All downstream models developed in ImputeGAP are available in the ``ts.forecasters`` module, which can be listed as follows:
+All downstream models developed in ImputeGAP are available in the ``ts.forecasters`` attribute, which can be listed as follows:
 
 ```python
 from imputegap.recovery.manager import TimeSeries
@@ -452,7 +451,7 @@ print(f"ImputeGAP downstream models for forecasting : {ts.forecasters}")
 ```
 
 
-To evaluate and compare the impact of multiple imputation algorithms on downstream forecasting performance, use the `eval()` method. The following example compares CDRec, MICE, and ZeroImpute using the Chronos forecasting model:
+To compare the downstream impact of several imputation algorithms, use the `eval()` function. The following example compares the forecasting results, using Chronos, after applying two imputation algorithms: SAITS and MeanImpute.
 
 ```python
 # ImputeGAP imports
@@ -473,7 +472,7 @@ ts_m = GenGAP.mcar(input_data=ts.data, rate_series=0.4, offset=0, reverse=True)
 # define the downstream options
 downstream = Downstream(input_data=ts.data, incomp_data=ts_m)
 
-# launch the analysis
+# produce the downstream comparison
 comparison = downstream.eval(imp_algs=["SAITS", "MeanImpute"],
                              model="chronos",
                              horizons=[128],
@@ -519,7 +518,7 @@ exp.print(shap_values=exp.shap_values, shap_details=exp.shap_details)
 exp.show()
 ```
 
-All feature extractors developed in ImputeGAP are available in the ``ts.extractors`` module, which can be listed as follows:
+All feature extractors developed in ImputeGAP are available in the ``ts.extractors`` attribute, which can be listed as follows:
 
 ```python
 from imputegap.recovery.manager import TimeSeries

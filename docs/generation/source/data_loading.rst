@@ -44,7 +44,7 @@ To load and plot the eeg-alcohol dataset from the library:
 
 
 
-The module ``ts.datasets`` contains all the publicly available datasets provided by the library. They can be listed as follows:
+The attribute ``ts.datasets`` contains all the publicly available datasets provided by the library. They can be listed as follows:
 
 .. code-block:: python
 

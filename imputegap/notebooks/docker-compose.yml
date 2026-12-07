@@ -10,5 +10,5 @@ services:
     volumes:
       - ./imputegap_docker/:/root/imputegap_assets/
     ports:
-      - "8888:8888"
+      - "127.0.0.1:8888:8888"
     shm_size: 4720m
