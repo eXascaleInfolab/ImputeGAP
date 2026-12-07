@@ -45,13 +45,13 @@ if [ "$OS" = "Linux" ]; then
     echo ""
     echo "[2/5] Adding deadsnakes PPA..."
 
-    sudo add-apt-repository -y ppa:deadsnakes/ppa
+    sudo add-apt-repository ppa:deadsnakes/ppa
     sudo apt-get update
 
     echo ""
     echo "[3/5] Installing Python 3.12..."
 
-    sudo apt-get install -y \
+    sudo apt-get install \
         python3.12 \
         python3.12-venv \
         python3.12-dev
